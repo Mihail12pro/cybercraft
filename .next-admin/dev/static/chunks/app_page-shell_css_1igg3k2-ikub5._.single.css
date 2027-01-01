@@ -1,0 +1,111 @@
+/* [project]/app/page-shell.css [app-client] (css) */
+.page-shell {
+  isolation: isolate;
+  color: #eef2fa;
+  background: #02040a;
+  position: relative;
+}
+
+.page-shell-layer {
+  z-index: 1;
+  position: relative;
+}
+
+.page-width {
+  width: min(86%, 1100px);
+  margin-inline: auto;
+}
+
+.page-head {
+  padding: calc(max(24px, env(safe-area-inset-top)) + 104px) 0 clamp(36px, 5vh, 56px);
+  border-bottom: 1px solid #bfd9f535;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  display: flex;
+}
+
+.page-head-kicker {
+  color: #a7ceff;
+  font-family: var(--font-opencode), monospace;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.page-head-title {
+  font: 400 clamp(46px, 6.8vw, 92px)/.98 var(--font-opencode), monospace;
+  letter-spacing: -.04em;
+  text-transform: lowercase;
+  margin: 0;
+}
+
+.page-head-lead {
+  color: #bcc9dc;
+  letter-spacing: -.02em;
+  max-width: 48ch;
+  margin: clamp(24px, 4vh, 40px) 0 clamp(40px, 6vh, 68px);
+  font-size: clamp(18px, 1.8vw, 24px);
+  line-height: 1.4;
+}
+
+.info-actions {
+  flex-wrap: wrap;
+  gap: 12px;
+  display: flex;
+}
+
+.info-actions a {
+  color: #eef2fa;
+  border: 1px solid #bfd9f560;
+  border-radius: 999px;
+  justify-content: center;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 24px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color .18s, border-color .18s;
+  display: inline-flex;
+}
+
+.info-actions a:first-child {
+  color: #061225;
+  background: #a7ceff;
+  border-color: #a7ceff;
+  font-weight: 600;
+}
+
+.info-actions a:is(:hover, :focus-visible) {
+  background: #25364e;
+  border-color: #a7ceff;
+}
+
+.info-actions a:first-child:is(:hover, :focus-visible) {
+  background: #d3e7ff;
+}
+
+.info-actions a:focus-visible {
+  outline-offset: 3px;
+  outline: 2px solid #a7ceff;
+}
+
+@media (max-width: 760px) {
+  .page-width {
+    width: calc(100% - 40px);
+  }
+
+  .page-head {
+    padding-top: calc(max(24px, env(safe-area-inset-top)) + 92px);
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .page-head-title {
+    font-size: clamp(42px, 12vw, 68px);
+  }
+}
+
+/*# sourceMappingURL=app_page-shell_css_1igg3k2-ikub5._.single.css.map*/

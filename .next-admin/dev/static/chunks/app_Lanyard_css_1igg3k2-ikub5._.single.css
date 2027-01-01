@@ -1,0 +1,72 @@
+/* [project]/app/Lanyard.css [app-client] (css) */
+.lanyard {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: visible;
+}
+
+.lanyard-canvas {
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+}
+
+.lanyard-handle {
+  cursor: grab;
+  touch-action: pan-y;
+  border-radius: 7%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+
+.lanyard-handle:active {
+  cursor: grabbing;
+}
+
+.lanyard:has(.lanyard-canvas) .lanyard-fallback {
+  display: none;
+}
+
+.lanyard-fallback {
+  aspect-ratio: 1.6 / 2.25;
+  background: var(--badge-color);
+  border-radius: .65rem;
+  height: 64%;
+  position: absolute;
+  top: 29.6%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.lanyard-fallback:before {
+  content: "";
+  background: var(--strap-color);
+  border-bottom: .45rem solid #aebacb;
+  width: 13%;
+  height: 55%;
+  position: absolute;
+  bottom: 100%;
+  left: 43.5%;
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  .lanyard-handle, .lanyard-handle:active {
+    cursor: pointer;
+  }
+}
+
+.lanyard-fallback.is-flipped {
+  transform: translateX(-50%) rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lanyard-fallback {
+    transition: transform .48s;
+  }
+}
+
+/*# sourceMappingURL=app_Lanyard_css_1igg3k2-ikub5._.single.css.map*/

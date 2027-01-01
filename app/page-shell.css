@@ -1,0 +1,79 @@
+.page-shell {
+  position: relative;
+  isolation: isolate;
+  background: #02040a;
+  color: #eef2fa;
+}
+
+.page-shell-layer {position: relative; z-index: 1}
+
+.page-width {
+  width: min(86%, 1100px);
+  margin-inline: auto;
+}
+
+.page-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  padding: calc(max(24px, env(safe-area-inset-top)) + 104px) 0 clamp(36px, 5vh, 56px);
+  border-bottom: 1px solid #bfd9f535;
+}
+
+.page-head-kicker {
+  color: #a7ceff;
+  font-family: var(--font-opencode), monospace;
+  font-size: 12px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.page-head-title {
+  margin: 0;
+  font: 400 clamp(46px, 6.8vw, 92px)/.98 var(--font-opencode), monospace;
+  letter-spacing: -.04em;
+  text-transform: lowercase;
+}
+
+.page-head-lead {
+  max-width: 48ch;
+  margin: clamp(24px, 4vh, 40px) 0 clamp(40px, 6vh, 68px);
+  color: #bcc9dc;
+  font-size: clamp(18px, 1.8vw, 24px);
+  line-height: 1.4;
+  letter-spacing: -.02em;
+}
+
+.info-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.info-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 24px;
+  border: 1px solid #bfd9f560;
+  border-radius: 999px;
+  color: #eef2fa;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.info-actions a:first-child {background: #a7ceff; border-color: #a7ceff; color: #061225; font-weight: 600}
+.info-actions a:is(:hover, :focus-visible) {background: #25364e; border-color: #a7ceff}
+.info-actions a:first-child:is(:hover, :focus-visible) {background: #d3e7ff}
+.info-actions a:focus-visible {outline: 2px solid #a7ceff; outline-offset: 3px}
+
+@media (max-width: 760px) {
+  .page-width {width: calc(100% - 40px)}
+  .page-head {flex-direction: column; gap: 14px; padding-top: calc(max(24px, env(safe-area-inset-top)) + 92px)}
+  .page-head-title {font-size: clamp(42px, 12vw, 68px)}
+}

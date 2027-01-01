@@ -1,0 +1,11 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+out/
+.env*
+
+tools/.admin-auth.json
+public/uploads/
+
+.next-admin/cybercraft-backup/ 

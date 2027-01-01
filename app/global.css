@@ -1,0 +1,183 @@
+@import "tailwindcss";
+/* Never scan static assets (e.g. multi-hundred-MB .glb models) for classes. */
+@source not "../public";
+@source not "../cybercraft-backup";
+body {background:radial-gradient(ellipse 32% 9% at 67% 65%, #ffe1b9, #182338 35%, transparent),#030610}
+
+html {scrollbar-width: none; overscroll-behavior-y: none}
+html:has(.scene-loader[data-ready="false"]), html:has(main[data-locked="true"]) {overflow: hidden}
+main[data-locked="true"] .robot-scene {touch-action: none}
+main[data-locked="true"] .robot-scene canvas {touch-action: none !important}
+
+.scene-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: #000;
+  transition: opacity 850ms ease-in-out, visibility 850ms;
+}
+.scene-loader[data-ready="true"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.loader-orbit {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  filter: drop-shadow(0 0 7px #90baff80);
+  transition: opacity 300ms ease-out;
+}
+.loader-orbit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(#93bcff20 20%, #8ab7ff80 75%, #fff);
+  mask: radial-gradient(closest-side, transparent 91%, black 95%);
+  animation: orbit 1.15s linear infinite;
+}
+.scene-loader[data-ready="true"] .loader-orbit {opacity: 0}
+.scene-loader[data-ready="true"] .loader-orbit::before {animation-play-state: paused}
+@keyframes orbit {to {transform: rotate(1turn)}}
+@media (prefers-reduced-motion: reduce) {
+  .loader-orbit::before {animation: none}
+  .scene-loader, .loader-orbit {transition-duration: 150ms}
+}
+
+.robot-scene {position: relative; height: 100dvh; overflow: clip}
+.scene-nav {
+  position: absolute;
+  bottom: max(4vh, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  color: #d7dfee;
+  text-shadow: 0 1px 5px #020510;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.scene-nav:hover {color: white}
+/* OrbitControls writes inline touch-action on connect and dispose. */
+.robot-scene canvas {touch-action: pan-y !important}
+body {font-family: "Space Grotesk Variable", sans-serif}
+.sound-toggle {
+  position: absolute;
+  bottom: max(4vh, env(safe-area-inset-bottom));
+  right: 5vw;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: #e4e6eb;
+  cursor: pointer;
+}
+.sound-toggle svg {filter: drop-shadow(0 1px 5px #020510)}
+.sound-toggle:hover {color: white}
+.sound-toggle:focus-visible {outline: 1px solid currentColor; outline-offset: -4px}
+
+.scene-preview {isolation: isolate}
+.scene-preview img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity .25s linear;
+}
+@media (max-aspect-ratio: 1/1) {
+  .scene-preview {background: #090f1a}
+  .scene-preview img {
+    height: 100vw;
+    top: 50%;
+    transform: translateY(-50%);
+    mask-image: linear-gradient(transparent, black 18% 82%, transparent);
+  }
+}
+
+.scene-clock {
+  position: absolute;
+  bottom: max(4vh, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  align-items: center;
+  width: min(340px, 92vw);
+  padding: 6px 10px 6px 20px;
+  color: #e4e6eb;
+  background: #0c0e13eb;
+  border: 1px solid #c5cbd22b;
+  border-radius: 22px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 6px 26px #0004;
+  font-size: 14px;
+}
+.scene-clock output {
+  font-variant-numeric: tabular-nums;
+  margin-right: 12px;
+  font-weight: 600;
+}
+.scene-clock button {
+  min-width: 40px;
+  min-height: 40px;
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+}
+.scene-clock .clock-live {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  padding-inline: 8px;
+}
+.clock-live::before {
+  content: '';
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+  background: #858b96;
+}
+.clock-live[aria-pressed="true"]::before {background: #7ee9bc}
+.scene-clock input {
+  grid-column: 1 / -1;
+  width: calc(100% - 10px);
+  height: 38px;
+  cursor: ew-resize;
+  accent-color: #b7d8ff;
+}
+.scene-graphics {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 12px;
+  margin-right: 10px;
+  padding-block: 8px;
+  border-top: 1px solid #c5cbd22b;
+}
+.scene-graphics select {
+  color-scheme: dark;
+  border: 1px solid #c5cbd236;
+  background: #222630;
+  border-radius: 12px;
+  padding: 8px 10px;
+  min-width: 0;
+  min-height: 40px;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+@media (max-width: 520px) {
+  .scene-clock {bottom: calc(max(4vh, env(safe-area-inset-bottom)) + 48px)}
+}
+.scene-clock :focus-visible {outline: 2px solid #b7d8ff; outline-offset: 1px}
+.explore-nav .nb-item {touch-action: manipulation; user-select: none}

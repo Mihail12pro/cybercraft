@@ -1,0 +1,497 @@
+/* [project]/app/text-background.css [app-client] (css) */
+.text-background {
+  z-index: 0;
+  pointer-events: none;
+  clip-path: inset(0);
+  position: absolute;
+  inset: 0;
+}
+
+.text-background-field {
+  --cursor-x: 50%;
+  --cursor-y: 50%;
+  --cursor-glow: 0;
+  pointer-events: none;
+  z-index: 0;
+  contain: layout paint;
+  background: linear-gradient(135deg, #02040a 0%, #050b1a 54%, #02040a 100%);
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.text-background-field:before, .text-background-field:after {
+  content: "";
+  z-index: 2;
+  pointer-events: none;
+  background-position: center;
+  background-size: 24px 24px;
+  position: absolute;
+  inset: 0;
+}
+
+.text-background-field:before {
+  background-image: radial-gradient(circle, #7dd3fc38 1px, #0000 1.4px);
+}
+
+.text-background-field:after {
+  -webkit-mask-image: radial-gradient(circle 180px at var(--cursor-x) var(--cursor-y), black, transparent);
+  mask-image: radial-gradient(circle 180px at var(--cursor-x) var(--cursor-y), black, transparent);
+  opacity: var(--cursor-glow);
+  background-image: radial-gradient(circle, #7dd3fcd9 1.1px, #0000 1.5px);
+  transition: opacity .18s;
+  display: none;
+}
+
+@media (not (max-width: 768px)) and (hover: hover) and (pointer: fine) {
+  .text-background-field:after {
+    display: block;
+  }
+}
+
+.text-background-canvas {
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+
+.text-background-field span {
+  z-index: 3;
+  aspect-ratio: 1;
+  opacity: .58;
+  clip-path: polygon(50% 0, 0 100%, 100% 100%);
+  background: linear-gradient(145deg, #00f0ff1a, #0099ff03);
+  animation: 26s ease-in-out infinite alternate triangleDrift;
+  position: absolute;
+}
+
+.text-background-field span:first-child {
+  width: 58px;
+  top: 13%;
+  left: 11%;
+}
+
+.text-background-field span:nth-child(2) {
+  background: linear-gradient(145deg, #00f0ff17, #1d4ed803);
+  width: 34px;
+  animation-duration: 31s;
+  animation-delay: -9s;
+  top: 32%;
+  right: 16%;
+}
+
+.text-background-field span:nth-child(3) {
+  width: 72px;
+  animation-duration: 34s;
+  animation-delay: -17s;
+  top: 63%;
+  left: 7%;
+}
+
+.text-background-field span:nth-child(4) {
+  background: linear-gradient(145deg, #0099ff14, #0099ff03);
+  width: 45px;
+  animation-duration: 29s;
+  animation-delay: -5s;
+  top: 78%;
+  right: 12%;
+}
+
+.text-background-field span:nth-child(5) {
+  width: 28px;
+  animation-duration: 36s;
+  animation-delay: -22s;
+  top: 47%;
+  left: 47%;
+}
+
+.text-background-field span:nth-child(6) {
+  background: linear-gradient(145deg, #00f0ff14, #00f0ff03);
+  width: 38px;
+  animation-duration: 32s;
+  animation-delay: -13s;
+  top: 19%;
+  right: 42%;
+}
+
+@keyframes triangleDrift {
+  from {
+    transform: translate3d(0, 0, 0) rotate(-8deg);
+  }
+
+  to {
+    transform: translate3d(12px, -18px, 0) rotate(8deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .text-background-field span:nth-child(n+5) {
+    display: none;
+  }
+}
+
+.text-background-field[data-visible="false"] span, .text-background-field[data-static="true"] span {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-background-field span {
+    animation: none;
+  }
+}
+
+/* [project]/app/TechText.css [app-client] (css) */
+.tech-text {
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.tech-text-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* [project]/app/footer.css [app-client] (css) */
+.site-footer {
+  z-index: 1;
+  isolation: isolate;
+  color: #eef2fa;
+  background-color: #070a10;
+  background-image: radial-gradient(circle, #7dd3fc38 1px, #0000 1.4px);
+  background-position: center;
+  background-size: 24px 24px;
+  background-attachment: fixed;
+  border-top: 1px solid #bfd9f52e;
+  position: relative;
+}
+
+.footer-inner {
+  --footer-accent: #a7ceff;
+  --mark-bleed-left: clamp(0px, 6vw, 80px);
+  --mark-bleed-right: clamp(0px, 4.5vw, 60px);
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: clamp(24px, 2.5vw, 32px) clamp(24px, 5.5vw, 88px) clamp(32px, 3.5vw, 44px);
+}
+
+.footer-main {
+  grid-template-columns: 140px minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 2.5vw, 36px);
+  display: grid;
+}
+
+.footer-left {
+  z-index: 1;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  display: flex;
+  position: relative;
+}
+
+.footer-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-links a, .footer-links button {
+  color: #d8dfea;
+  min-height: 38px;
+  font: inherit;
+  letter-spacing: -.01em;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  align-items: center;
+  gap: 16px;
+  padding: 0;
+  font-size: clamp(16px, 1.35vw, 18px);
+  font-weight: 400;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: color .18s;
+  display: inline-flex;
+}
+
+.footer-links a:before, .footer-links button:before {
+  content: "";
+  opacity: .95;
+  border: 1.5px solid;
+  border-radius: 50%;
+  flex: none;
+  width: 13px;
+  height: 13px;
+  transition: background-color .18s, border-color .18s, box-shadow .18s;
+}
+
+.footer-links a:is(:hover, :focus-visible), .footer-links button:is(:hover, :focus-visible) {
+  color: #f4f7fc;
+}
+
+.footer-links a:is(:hover, :focus-visible):before, .footer-links button:is(:hover, :focus-visible):before {
+  background: var(--footer-accent);
+  border-color: var(--footer-accent);
+  box-shadow: 0 0 0 3px #a7ceff26;
+}
+
+.footer-links a:focus-visible, .footer-links button:focus-visible {
+  outline: 2px solid var(--footer-accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.footer-copy {
+  color: #7d8a9e;
+  letter-spacing: .01em;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.footer-mark {
+  min-width: 0;
+  width: calc(100% + var(--mark-bleed-left) + var(--mark-bleed-right));
+  margin-left: calc(var(--mark-bleed-left) * -1);
+  aspect-ratio: 9 / 2;
+  color: #8c99ad;
+  font-family: var(--font-opencode), monospace;
+  line-height: 0;
+}
+
+@media (max-width: 760px) {
+  .footer-inner {
+    --mark-bleed-left: 20px;
+    --mark-bleed-right: 20px;
+  }
+
+  .footer-main {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 28px;
+  }
+
+  .footer-left {
+    gap: 16px;
+  }
+
+  .footer-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+    display: grid;
+  }
+}
+
+@media (pointer: coarse) {
+  .footer-links a, .footer-links button {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-links a, .footer-links button, .footer-links a:before, .footer-links button:before {
+    transition: none;
+  }
+}
+
+/* [project]/app/page-shell.css [app-client] (css) */
+.page-shell {
+  isolation: isolate;
+  color: #eef2fa;
+  background: #02040a;
+  position: relative;
+}
+
+.page-shell-layer {
+  z-index: 1;
+  position: relative;
+}
+
+.page-width {
+  width: min(86%, 1100px);
+  margin-inline: auto;
+}
+
+.page-head {
+  padding: calc(max(24px, env(safe-area-inset-top)) + 104px) 0 clamp(36px, 5vh, 56px);
+  border-bottom: 1px solid #bfd9f535;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  display: flex;
+}
+
+.page-head-kicker {
+  color: #a7ceff;
+  font-family: var(--font-opencode), monospace;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.page-head-title {
+  font: 400 clamp(46px, 6.8vw, 92px)/.98 var(--font-opencode), monospace;
+  letter-spacing: -.04em;
+  text-transform: lowercase;
+  margin: 0;
+}
+
+.page-head-lead {
+  color: #bcc9dc;
+  letter-spacing: -.02em;
+  max-width: 48ch;
+  margin: clamp(24px, 4vh, 40px) 0 clamp(40px, 6vh, 68px);
+  font-size: clamp(18px, 1.8vw, 24px);
+  line-height: 1.4;
+}
+
+.info-actions {
+  flex-wrap: wrap;
+  gap: 12px;
+  display: flex;
+}
+
+.info-actions a {
+  color: #eef2fa;
+  border: 1px solid #bfd9f560;
+  border-radius: 999px;
+  justify-content: center;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 24px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color .18s, border-color .18s;
+  display: inline-flex;
+}
+
+.info-actions a:first-child {
+  color: #061225;
+  background: #a7ceff;
+  border-color: #a7ceff;
+  font-weight: 600;
+}
+
+.info-actions a:is(:hover, :focus-visible) {
+  background: #25364e;
+  border-color: #a7ceff;
+}
+
+.info-actions a:first-child:is(:hover, :focus-visible) {
+  background: #d3e7ff;
+}
+
+.info-actions a:focus-visible {
+  outline-offset: 3px;
+  outline: 2px solid #a7ceff;
+}
+
+@media (max-width: 760px) {
+  .page-width {
+    width: calc(100% - 40px);
+  }
+
+  .page-head {
+    padding-top: calc(max(24px, env(safe-area-inset-top)) + 92px);
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .page-head-title {
+    font-size: clamp(42px, 12vw, 68px);
+  }
+}
+
+/* [project]/app/contact/contact.css [app-client] (css) */
+.contact-layout {
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(30px, 6vw, 90px);
+  padding-bottom: clamp(60px, 9vh, 110px);
+  display: grid;
+}
+
+.contact-envelope {
+  filter: drop-shadow(0 0 28px #357cff40);
+  width: 100%;
+  height: auto;
+}
+
+.contact-note {
+  color: #7d8a9e;
+  margin: 20px 0 0;
+  font-size: 15px;
+}
+
+.contact-profiles {
+  border-bottom: 1px solid #bfd9f535;
+}
+
+.contact-profiles a {
+  color: #eef2fa;
+  letter-spacing: -.035em;
+  border-top: 1px solid #bfd9f535;
+  align-items: center;
+  gap: clamp(16px, 2vw, 30px);
+  padding: clamp(16px, 2.5vh, 28px) 6px;
+  font-size: clamp(22px, 2.2vw, 32px);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color .18s;
+  display: flex;
+}
+
+.contact-profiles small {
+  color: #acbcd3;
+  letter-spacing: 0;
+  margin-top: 5px;
+  font-size: 15px;
+  font-weight: 400;
+  display: block;
+}
+
+.contact-profiles svg:last-child {
+  color: #a7ceff;
+  margin-left: auto;
+}
+
+.contact-profiles a:is(:hover, :focus-visible) {
+  color: #a7ceff;
+}
+
+.contact-profiles a:focus-visible {
+  outline-offset: 4px;
+  outline: 2px solid #a7ceff;
+}
+
+.contact-cta {
+  margin-top: 32px;
+}
+
+@media (max-width: 760px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .contact-envelope {
+    justify-self: center;
+    width: min(64vw, 260px);
+  }
+}
+
+/*# sourceMappingURL=app_1r6p8rlej625l._.css.map*/

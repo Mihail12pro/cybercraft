@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 1, "column": 0}, "map": {"version":3,"sources":["turbopack:///[project]/app/opencode_ab2b56e3.module.css"],"sourcesContent":["@font-face {\n    \nfont-family: 'openCode';\n    src: url('@vercel/turbopack-next/internal/font/local/font?{%22path%22:%22./OpenCode-Complete.ttf%22,%22preload%22:true,%22has_size_adjust%22:false}') format('truetype');\n    font-display: swap;\n    \n}\n\n\n.className {\n    font-family: 'openCode';\n    \n}\n.variable {\n    --font-opencode: 'openCode';\n}\n\n"],"names":[],"mappings":"AAAA;;;;;;AASA;;;;AAIA"}}]
+}

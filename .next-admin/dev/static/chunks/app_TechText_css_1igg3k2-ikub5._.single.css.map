@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 1, "column": 0}, "map": {"version":3,"sources":["turbopack:///[project]/app/TechText.css"],"sourcesContent":[".tech-text {\n  position: relative;\n  width: 100%;\n  height: 100%;\n  touch-action: pan-y;\n  user-select: none;\n}\n\n.tech-text-canvas {\n  display: block;\n  width: 100%;\n  height: 100%;\n}\n"],"names":[],"mappings":"AAAA;;;;;;;;;AAQA"}}]
+}

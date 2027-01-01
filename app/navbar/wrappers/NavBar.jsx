@@ -1,0 +1,66 @@
+/** Wrapper React peste <nav-bar>. Atributele se seteaza imperativ (custom elements). */
+import { useEffect, useRef } from 'react';
+
+export default function NavBar({
+  items,
+  placeholder = false,
+  active,
+  routing = 'history',
+  theme,
+  sticky = true,
+  magnetic = true,
+  onNavigate,
+  onEvent,
+}) {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    if (placeholder) return;
+    let disposed = false;
+    import('../nav-bar.js').then(() => {
+      const el = ref.current;
+      if (disposed || !el) return;
+      if (el._nb) el._nb.opts.onNavigate = onNavigate || null;
+    });
+    return () => { disposed = true; };
+  }, [placeholder]);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || placeholder) return;
+    for (const [k, v] of [
+      ['routing', routing],
+      ['magnetic', String(magnetic)],
+      ['sticky', String(sticky)],
+      ['data-sticky', sticky ? 'true' : 'false'],
+    ]) el.setAttribute(k, v);
+    if (theme) el.setAttribute('data-theme', theme);
+    else el.removeAttribute('data-theme');
+    if (items !== undefined) {
+      if (typeof el.setItems === 'function') el.setItems(items);
+      else {
+        el._items = items;
+        el.setAttribute('items', JSON.stringify(items));
+      }
+    }
+    if (active !== undefined) {
+      if (typeof el.setActive === 'function') el.setActive(active);
+      else el.setAttribute('active', active);
+    }
+    el._onNavigate = onNavigate || null;
+    if (el._nb) el._nb.opts.onNavigate = onNavigate || null;
+  }, [placeholder, routing, magnetic, sticky, theme, items, active, onNavigate]);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !onEvent) return;
+    const fn = (e) => onEvent(e.detail, e);
+    el.addEventListener('nb:navigate', fn);
+    return () => el.removeEventListener('nb:navigate', fn);
+  }, [onEvent]);
+
+  if (placeholder) {
+    return <nav-bar data-placeholder="" routing="off" items={JSON.stringify(items)} />
+  }
+  return <nav-bar ref={ref} items={JSON.stringify(items)} active={active} routing={routing} />;
+}

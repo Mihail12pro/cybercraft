@@ -1,0 +1,1 @@
+self.__NEXT_FONT_MANIFEST="{\n  \"app\": {\n    \"[project]/app/admin/page\": [\n      \"static/media/OpenCode_Complete.p.2or1mgtoyr43q.ttf\"\n    ],\n    \"[project]/app/page\": [\n      \"static/media/OpenCode_Complete.p.2or1mgtoyr43q.ttf\"\n    ]\n  },\n  \"appUsingSizeAdjust\": false,\n  \"pages\": {},\n  \"pagesUsingSizeAdjust\": false\n}"

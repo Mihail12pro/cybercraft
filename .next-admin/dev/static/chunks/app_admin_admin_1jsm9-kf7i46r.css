@@ -1,0 +1,223 @@
+/* [project]/app/admin/admin.css [app-client] (css) */
+.admin-shell {
+  width: min(92%, 980px);
+  padding: calc(max(24px, env(safe-area-inset-top)) + 104px) 0 100px;
+  margin: 0 auto;
+}
+
+.admin-title {
+  color: #eef2fa;
+  font: 400 clamp(36px, 5vw, 64px)/1 var(--font-opencode), monospace;
+  letter-spacing: -.04em;
+  text-transform: lowercase;
+  margin: 0 0 10px;
+}
+
+.admin-sub {
+  color: #7d8a9e;
+  margin: 0 0 32px;
+  font-size: 15px;
+}
+
+.admin-login, .admin-panel {
+  background: #070a10e6;
+  border: 1px solid #bfd9f535;
+  border-radius: 16px;
+  padding: 26px;
+}
+
+.admin-login {
+  max-width: 420px;
+}
+
+.admin-field {
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 16px;
+  display: flex;
+}
+
+.admin-field label, .admin-label {
+  color: #a7ceff;
+  font-family: var(--font-opencode), monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+.admin-field input, .admin-field textarea, .admin-field select {
+  color: #eef2fa;
+  width: 100%;
+  font: inherit;
+  background: #02040a;
+  border: 1px solid #bfd9f545;
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 15px;
+}
+
+.admin-field textarea {
+  resize: vertical;
+  min-height: 88px;
+}
+
+.admin-field input:focus, .admin-field textarea:focus, .admin-field select:focus {
+  outline-offset: 1px;
+  outline: 2px solid #a7ceff;
+}
+
+.admin-row {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0;
+  display: flex;
+}
+
+.admin-btn {
+  color: #eef2fa;
+  min-height: 42px;
+  font: inherit;
+  cursor: pointer;
+  background: none;
+  border: 1px solid #bfd9f560;
+  border-radius: 999px;
+  justify-content: center;
+  align-items: center;
+  padding: 0 18px;
+  font-size: 14px;
+  transition: background-color .18s, border-color .18s;
+  display: inline-flex;
+}
+
+.admin-btn:hover {
+  background: #25364e;
+  border-color: #a7ceff;
+}
+
+.admin-btn.primary {
+  color: #061225;
+  background: #a7ceff;
+  border-color: #a7ceff;
+  font-weight: 600;
+}
+
+.admin-btn.primary:hover {
+  background: #d3e7ff;
+}
+
+.admin-btn.danger:hover {
+  color: #fca5a5;
+  border-color: #f87171;
+}
+
+.admin-btn.small {
+  min-height: 30px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+.admin-tabs {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 22px;
+  display: flex;
+}
+
+.admin-tabs button {
+  color: #9fb0c7;
+  font: inherit;
+  cursor: pointer;
+  background: none;
+  border: 1px solid #bfd9f535;
+  border-radius: 999px;
+  padding: 9px 15px;
+  font-size: 13px;
+}
+
+.admin-tabs button[aria-selected="true"] {
+  color: #a7ceff;
+  background: #a7ceff14;
+  border-color: #a7ceff;
+}
+
+.admin-tabs button:hover {
+  color: #eef2fa;
+}
+
+.admin-group {
+  background: #02040a66;
+  border: 1px solid #bfd9f535;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  padding: 18px;
+}
+
+.admin-group-title {
+  border-bottom: 1px solid #bfd9f529;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+  display: flex;
+}
+
+.admin-item {
+  border: 1px dashed #bfd9f540;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  padding: 14px;
+}
+
+.admin-image-row {
+  grid-template-columns: 64px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  display: grid;
+}
+
+.admin-thumb {
+  color: #7d8a9e;
+  background: #02040a;
+  border: 1px solid #bfd9f540;
+  border-radius: 8px;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  font-size: 20px;
+  display: grid;
+  overflow: hidden;
+}
+
+.admin-thumb img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+
+.admin-status {
+  color: #a7ceff;
+  background: #a7ceff1a;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+
+.admin-note {
+  color: #7d8a9e;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+  .admin-shell {
+    width: calc(100% - 28px);
+  }
+
+  .admin-image-row {
+    grid-template-columns: 48px 1fr;
+  }
+}
+
+/*# sourceMappingURL=app_admin_admin_1jsm9-kf7i46r.css.map*/

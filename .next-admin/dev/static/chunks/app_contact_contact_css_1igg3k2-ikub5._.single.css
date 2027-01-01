@@ -1,0 +1,79 @@
+/* [project]/app/contact/contact.css [app-client] (css) */
+.contact-layout {
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(30px, 6vw, 90px);
+  padding-bottom: clamp(60px, 9vh, 110px);
+  display: grid;
+}
+
+.contact-envelope {
+  filter: drop-shadow(0 0 28px #357cff40);
+  width: 100%;
+  height: auto;
+}
+
+.contact-note {
+  color: #7d8a9e;
+  margin: 20px 0 0;
+  font-size: 15px;
+}
+
+.contact-profiles {
+  border-bottom: 1px solid #bfd9f535;
+}
+
+.contact-profiles a {
+  color: #eef2fa;
+  letter-spacing: -.035em;
+  border-top: 1px solid #bfd9f535;
+  align-items: center;
+  gap: clamp(16px, 2vw, 30px);
+  padding: clamp(16px, 2.5vh, 28px) 6px;
+  font-size: clamp(22px, 2.2vw, 32px);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color .18s;
+  display: flex;
+}
+
+.contact-profiles small {
+  color: #acbcd3;
+  letter-spacing: 0;
+  margin-top: 5px;
+  font-size: 15px;
+  font-weight: 400;
+  display: block;
+}
+
+.contact-profiles svg:last-child {
+  color: #a7ceff;
+  margin-left: auto;
+}
+
+.contact-profiles a:is(:hover, :focus-visible) {
+  color: #a7ceff;
+}
+
+.contact-profiles a:focus-visible {
+  outline-offset: 4px;
+  outline: 2px solid #a7ceff;
+}
+
+.contact-cta {
+  margin-top: 32px;
+}
+
+@media (max-width: 760px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .contact-envelope {
+    justify-self: center;
+    width: min(64vw, 260px);
+  }
+}
+
+/*# sourceMappingURL=app_contact_contact_css_1igg3k2-ikub5._.single.css.map*/
